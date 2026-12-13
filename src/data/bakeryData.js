@@ -21,16 +21,16 @@ export const BUSINESS_INFO = {
    * Leave empty ('') until the client provides their number — the WhatsApp
    * button will still open WhatsApp with the pre-filled enquiry message.
    */
-  whatsappNumber: '917780226820',
-  whatsappDisplay: '+91 77802 26820',
+  whatsappNumber: '9493486820',
+  whatsappDisplay: '+919493486820',
 
   /**
    * INSTAGRAM & CONTACT DETAILS
    */
   instagramHandle: '@sugarpetals.by.likhi',
   instagramUrl: 'https://www.instagram.com/sugarpetals.by.likhi?fqnt=MTVteDlnNTAyeGxxcQ==',
-  phoneDisplay: '+91 77802 26820',
-  emailDisplay: 'hello@sugarpetals-placeholder.in (editable)',
+  phoneDisplay: '+919493486820',
+  emailDisplay: 'likhi1504@gmail.com',
 
   preOrderTitle: 'Pre-orders Only',
   preOrderMessage:
