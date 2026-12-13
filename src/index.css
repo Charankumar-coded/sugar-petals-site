@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender: #D9B5E8;
+  --color-lavender-light: #EFE1F6;
+  --color-soft-pink: #F8D9EC;
+  --color-soft-pink-light: #FDF0F8;
+  --color-deep-purple: #75417F;
+  --color-deep-purple-dark: #5B2F64;
+  --color-cream: #FFF9F5;
+  --color-cream-warm: #FFF2E8;
+  --color-ink: #3B2640;
+  --color-muted-plum: #7A6380;
+
+  --font-script: "Dancing Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-bakery: 0 18px 45px -16px rgba(117, 65, 127, 0.16);
+  --shadow-card: 0 10px 30px -10px rgba(117, 65, 127, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF9F5;
+    color: #3B2640;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(248, 217, 236, 0.32) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(217, 181, 232, 0.25) 0%, transparent 38%),
+      radial-gradient(circle at 80% 80%, rgba(248, 217, 236, 0.22) 0%, transparent 42%);
+    background-attachment: fixed;
+  }
+}
+
+/* Subtle handmade gingham accent matching the Sugar Petals ribbon & cloth aesthetic */
+.bg-lavender-gingham {
+  background-color: #FFF9F5;
+  background-image:
+    linear-gradient(90deg, rgba(217, 181, 232, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(217, 181, 232, 0.18) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.bg-bakery-dots {
+  background-image: radial-gradient(rgba(117, 65, 127, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom pastel scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9B5E8;
+  border-radius: 9999px;
+  border: 2px solid #FFF9F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #75417F;
+}
