@@ -23,6 +23,19 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const handleMobileNavClick = (e, href) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    const targetId = href.replace('#', '');
+    const targetEl = document.getElementById(targetId);
+    if (targetEl) {
+      const headerOffset = 80;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+      window.history.replaceState(null, '', href);
+    }
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
@@ -80,23 +93,23 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (positioned outside header flow so closing never cancels mobile scroll) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-[#FFF9F5] border-b border-[#D9B5E8]/50 shadow-lg"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden absolute top-full left-0 right-0 z-50 bg-[#FFF9F5]/98 backdrop-blur-md border-b border-[#D9B5E8]/50 shadow-xl"
           >
             <nav className="px-5 py-4 flex flex-col gap-1.5" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-2.5 rounded-2xl text-base font-medium text-[#3B2640] hover:bg-[#F8D9EC]/50 hover:text-[#75417F] transition-colors"
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
+                  className="px-4 py-3 rounded-2xl text-base font-medium text-[#3B2640] active:bg-[#F8D9EC]/80 hover:bg-[#F8D9EC]/50 hover:text-[#75417F] transition-colors touch-manipulation"
                 >
                   {link.label}
                 </a>
@@ -106,7 +119,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#75417F] text-white font-semibold shadow-md"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#75417F] text-white font-semibold shadow-md touch-manipulation"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Order on WhatsApp</span>

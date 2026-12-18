@@ -24,18 +24,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     font-family: var(--font-sans);
     background-color: #FFF9F5;
     color: #3B2640;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-image:
       radial-gradient(circle at 12% 18%, rgba(248, 217, 236, 0.32) 0%, transparent 40%),
       radial-gradient(circle at 88% 12%, rgba(217, 181, 232, 0.25) 0%, transparent 38%),
       radial-gradient(circle at 80% 80%, rgba(248, 217, 236, 0.22) 0%, transparent 42%);
-    background-attachment: fixed;
   }
 }
 
